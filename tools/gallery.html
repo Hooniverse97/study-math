@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시각화 갤러리 (검수용)</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+body{background:#fff}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:10px}
+.it{border:1px solid #e6e9f2;border-radius:12px;padding:6px;background:#fff}
+.it h4{margin:0 0 2px;font-size:12px}
+.it .sl,.it .readout,.it .vz-ctrls{display:none}
+.it svg.viz{max-width:100%}
+</style></head><body>
+<div id="g"></div>
+<script src="../js/data.js"></script><script src="../js/viz.js"></script>
+<script src="../js/lessons/base.js"></script>
+<script src="../js/lessons/w1.js"></script><script src="../js/lessons/w2.js"></script><script src="../js/lessons/w3.js"></script>
+<script src="../js/lessons/w4.js"></script><script src="../js/lessons/w5.js"></script><script src="../js/lessons/w6.js"></script>
+<script>
+var g=document.getElementById("g");
+Object.keys(Lessons.data).map(Number).sort(function(a,b){return a-b;}).forEach(function(n){
+  var d=document.createElement("div"); d.className="it"; d.id="n"+n;
+  d.innerHTML="<h4>"+String(n).padStart(3,"0")+" "+NAMES[n-1]+"</h4><div class='v'></div>"; g.appendChild(d);
+  try{ Lessons.data[n].viz(d.querySelector(".v")); }catch(e){ d.innerHTML+="<b style='color:red'>ERR "+e.message+"</b>"; }
+});
+</script></body></html>

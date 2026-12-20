@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏢 수학공식 에이전트 오피스</title>
+<style>
+:root{--bg:#0b1020;--panel:#131a33;--panel2:#1a2347;--ink:#e8ecff;--sub:#8b97c7;--line:#26305c;--mint:#35e0b1;--amber:#ffc24b;--blue:#5aa2ff;--pink:#ff6b9a;--red:#ff5d6c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+body{background:radial-gradient(1200px 600px at 20% -10%,#1b2a66 0%,transparent 60%),radial-gradient(900px 500px at 110% 10%,#3a1b66 0%,transparent 55%),var(--bg);min-height:100vh}
+header{padding:18px 20px 6px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:22px;letter-spacing:-.3px}
+h1 small{display:block;font-size:12px;color:var(--sub);font-weight:500;margin-top:2px}
+.live{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(53,224,177,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(53,224,177,0)}100%{box-shadow:0 0 0 0 rgba(53,224,177,0)}}
+.overall{margin:8px 20px 4px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.overall .top{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.bar{height:10px;border-radius:99px;background:#0d1330;overflow:hidden;margin-top:8px;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--blue),var(--pink));background-size:200% 100%;animation:flow 3s linear infinite;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes flow{to{background-position:-200% 0}}
+.floor{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:12px 20px}
+.room{background:linear-gradient(180deg,var(--panel),#10173a);border:1px solid var(--line);border-radius:20px;padding:12px 12px 14px;position:relative;overflow:hidden}
+.room h2{margin:2px 6px 10px;font-size:13px;letter-spacing:.5px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.room h2::before{content:"";width:6px;height:14px;border-radius:3px;background:var(--blue)}
+.room[data-r="집필실"] h2::before{background:var(--amber)}
+.room[data-r="검증실"] h2::before{background:var(--mint)}
+.floorTiles{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;opacity:.18;pointer-events:none}
+.desks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;position:relative}
+.desk{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:10px;position:relative;transition:transform .3s,border-color .3s,box-shadow .3s}
+.desk.working{border-color:var(--amber);box-shadow:0 0 0 1px rgba(255,194,75,.25),0 8px 24px rgba(255,194,75,.08)}
+.desk.checking{border-color:var(--blue);box-shadow:0 8px 24px rgba(90,162,255,.12)}
+.desk.done{border-color:var(--mint);box-shadow:0 8px 24px rgba(53,224,177,.1)}
+.desk.error{border-color:var(--red)}
+.who{display:flex;gap:10px;align-items:center}
+.av{width:46px;height:46px;border-radius:14px;background:#0e1534;border:1px solid var(--line);display:grid;place-items:center;font-size:26px;position:relative}
+.working .av{animation:bob .7s ease-in-out infinite}
+.checking .av{animation:scan 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes scan{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.done .av::after{content:"✔";position:absolute;right:-6px;bottom:-6px;background:var(--mint);color:#06281f;border-radius:50%;width:18px;height:18px;font-size:11px;display:grid;place-items:center;font-weight:900;animation:pop .5s}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.nm{font-weight:800;font-size:14px;line-height:1.2}
+.nm small{display:block;font-weight:500;color:var(--sub);font-size:11px;margin-top:2px}
+.bubble{margin-top:8px;background:#0e1534;border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:12px;color:#cdd6ff;min-height:46px;position:relative;line-height:1.4}
+.bubble::before{content:"";position:absolute;top:-6px;left:18px;width:10px;height:10px;background:#0e1534;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.typing{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
+.typing i{width:4px;height:4px;border-radius:50%;background:var(--amber);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.mini{height:6px;border-radius:9px;background:#0b1130;margin-top:8px;overflow:hidden}
+.mini>i{display:block;height:100%;width:0;background:var(--amber);transition:width .8s}
+.checking .mini>i{background:var(--blue)}.done .mini>i{background:var(--mint)}
+.badge{position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;background:#0e1534;border:1px solid var(--line);color:var(--sub)}
+.working .badge{color:var(--amber);border-color:var(--amber)}.checking .badge{color:var(--blue);border-color:var(--blue)}.done .badge{color:var(--mint);border-color:var(--mint)}.error .badge{color:var(--red);border-color:var(--red)}
+.logbox{margin:2px 20px 28px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 14px;max-height:200px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.logbox div{padding:2px 0;color:#b8c3f5;animation:slide .4s}
+.logbox span{color:var(--sub);margin-right:8px}
+@keyframes slide{from{opacity:0;transform:translateX(-8px)}}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:8px 20px 0}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:12px;color:var(--sub)}
+.chip b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏢 수학공식 에이전트 오피스<small id="sub">중등 수학 공식 100 · 자기주도 학습자료 제작팀</small></h1>
+  <div class="live"><span class="dot"></span><span id="upd">연결 중…</span></div>
+</header>
+<div class="overall"><div class="top"><span id="otext">출근 중…</span><span id="opct">0%</span></div><div class="bar"><i id="obar"></i></div></div>
+<div class="stats" id="stats"></div>
+<div class="floor" id="floor"></div>
+<div class="logbox" id="log"></div>
+<script>
+const LABEL={idle:"대기",working:"작업 중",checking:"검증 중",done:"완료",error:"문제"};
+const ROOMS=["기획실","집필실","검증실"];
+let built=false;
+function build(S){
+  const f=document.getElementById("floor"); f.innerHTML="";
+  ROOMS.forEach(r=>{
+    const ags=S.agents.filter(a=>a.room===r); if(!ags.length) return;
+    const room=document.createElement("div"); room.className="room"; room.dataset.r=r;
+    room.innerHTML=`<div class="floorTiles"></div><h2>${r}</h2><div class="desks">`+ags.map(a=>`<div class="desk" id="d_${a.id}"><span class="badge"></span><div class="who"><div class="av">${a.emoji}</div><div class="nm">${a.name}<small>${a.role}</small></div></div><div class="bubble"></div><div class="mini"><i></i></div></div>`).join("")+`</div>`;
+    f.appendChild(room);
+  });
+  built=true;
+}
+function render(S){
+  if(!built) build(S);
+  S.agents.forEach(a=>{
+    const d=document.getElementById("d_"+a.id); if(!d) return;
+    d.className="desk "+a.state;
+    d.querySelector(".badge").textContent=LABEL[a.state]||a.state;
+    const t=a.task||""; const typing=(a.state==="working"||a.state==="checking")?'<span class="typing"><i></i><i></i><i></i></span>':"";
+    d.querySelector(".bubble").innerHTML=t.replace(/</g,"&lt;")+typing;
+    d.querySelector(".mini>i").style.width=a.progress+"%";
+  });
+  document.getElementById("otext").textContent=S.overall.text;
+  document.getElementById("opct").textContent=Math.round(S.overall.pct)+"%";
+  document.getElementById("obar").style.width=S.overall.pct+"%";
+  const c={working:0,checking:0,done:0,idle:0,error:0}; S.agents.forEach(a=>c[a.state]=(c[a.state]||0)+1);
+  document.getElementById("stats").innerHTML=`<span class="chip">작업 <b>${c.working}</b></span><span class="chip">검증 <b>${c.checking}</b></span><span class="chip">완료 <b>${c.done}</b></span><span class="chip">대기 <b>${c.idle}</b></span>`+(c.error?`<span class="chip" style="color:var(--red)">문제 <b>${c.error}</b></span>`:"");
+  const lg=document.getElementById("log"); const atBottom=lg.scrollTop+lg.clientHeight>=lg.scrollHeight-20;
+  lg.innerHTML=S.log.map(l=>`<div><span>${l.t}</span>${String(l.msg).replace(/</g,"&lt;")}</div>`).join("");
+  if(atBottom) lg.scrollTop=lg.scrollHeight;
+  document.getElementById("upd").textContent="실시간 · "+new Date(S.updated).toTimeString().slice(0,8)+" 갱신";
+}
+let lastU=0;
+function poll(){
+  const s=document.createElement("script"); s.src="status.js?t="+Date.now();
+  s.onload=()=>{ const S=window.OFFICE_STATUS; if(S&&S.updated!==lastU){ lastU=S.updated; render(S); } s.remove(); };
+  s.onerror=()=>{ s.remove(); };
+  document.head.appendChild(s);
+}
+poll(); setInterval(poll,2000);
+</script>
+</body>
+</html>
