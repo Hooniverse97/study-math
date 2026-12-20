@@ -108,7 +108,7 @@ var UI = (function(){
   /* ---------- 바텀시트 · 모달 · 토스트 ---------- */
   function sheet(o){
     var root = document.createElement("div"); root.className = "ov";
-    root.innerHTML = '<div class="ov-bg"></div><div class="sheet'+(o.modal?" modal":"")+'" role="dialog" aria-modal="true">'+(o.modal?"":'<i class="grab"></i>')+(o.title?'<h3>'+o.title+'</h3>':"")+'<div class="sb">'+(o.html||"")+'</div></div>';
+    root.innerHTML = '<div class="ov-bg"></div><div class="sheet'+(o.modal?" modal":"")+'" role="dialog" aria-modal="true">'+(o.modal?"":'<i class="grab"></i>')+(o.title?'<h3>'+o.title+'</h3>':"")+'<div class="sbody">'+(o.html||"")+'</div></div>';
     document.body.appendChild(root);
     function close(){ root.classList.add("out"); setTimeout(function(){ root.remove(); if(o.onClose) o.onClose(); }, 220); }
     $(".ov-bg", root).onclick = function(){ if(!o.sticky) close(); };
